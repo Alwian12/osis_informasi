@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Anggota OSIS</h2>
+<div class="row">
+  {% for a in anggota %}
+  <div class="col-md-3 mb-3 text-center">
+    <img src="{{ url_for('static', filename='uploads/' ~ a.foto) }}" class="rounded-circle mb-2" width="120">
+    <h5>{{ a.nama }}</h5>
+    <p>{{ a.jabatan }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+

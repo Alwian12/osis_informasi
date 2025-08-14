@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Kelola Berita</h2>
+  <a class="btn btn-primary" href="{{ url_for('admin_berita_add') }}">+ Tambah Berita</a>
+</div>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Judul</th>
+      <th>Tanggal</th>
+      <th style="width:180px">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in items %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.judul }}</td>
+        <td>{{ b.created_at.strftime('%d %b %Y') }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin_berita_edit', item_id=b.id) }}">Edit</a>
+          <form action="{{ url_for('admin_berita_delete', item_id=b.id) }}" method="post" class="d-inline" onsubmit="return confirm('Hapus berita ini?')">
+            <button class="btn btn-sm btn-outline-danger">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="text-muted">Belum ada berita.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

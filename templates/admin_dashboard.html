@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="list-group">
+  <a class="list-group-item list-group-item-action" href="{{ url_for('admin_berita') }}">Kelola Berita</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('admin_kegiatan') }}">Kelola Kegiatan</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('admin_anggota') }}">Kelola Anggota</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('admin_galeri') }}">Kelola Galeri</a>
+</div>
+{% endblock %}
+

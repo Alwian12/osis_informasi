@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Galeri</h2>
+<div class="row g-3">
+  {% for g in galeri %}
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <img src="{{ g.image_url }}" class="card-img-top" alt="{{ g.judul }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ g.judul }}</h5>
+          <p class="card-text"><small class="text-muted">{{ g.created_at.strftime('%d %b %Y') }}</small></p>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="text-muted">Belum ada foto galeri.</div>
+  {% endfor %}
+</div>
+{% endblock %}
+

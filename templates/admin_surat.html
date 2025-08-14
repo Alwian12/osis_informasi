@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Daftar Surat Masuk</h2>
+<ul class="list-group">
+  {% for s in items %}
+    <li class="list-group-item">
+      <div class="d-flex w-100 justify-content-between">
+        <strong>{{ s.subjek }}</strong>
+        <small>{{ s.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      <div class="text-muted">Dari: {{ s.pengirim }}</div>
+      <div>{{ s.isi }}</div>
+    </li>
+  {% else %}
+    <li class="list-group-item text-muted">Belum ada surat.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+

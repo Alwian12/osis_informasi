@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Berita</h2>
+<div class="list-group">
+  {% for b in berita %}
+    <div class="list-group-item">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">{{ b.judul }}</h5>
+        <small>{{ b.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      <p class="mb-1">{{ b.isi }}</p>
+    </div>
+  {% else %}
+    <div class="text-muted">Belum ada berita.</div>
+  {% endfor %}
+</div>
+
+{% if pagination and pagination.pages > 1 %}
+<nav class="mt-3">
+  <ul class="pagination">
+    {% if pagination.has_prev %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('public_berita', page=pagination.prev_num) }}">«</a></li>
+    {% else %}<li class="page-item disabled"><span class="page-link">«</span></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">Hal {{ pagination.page }} / {{ pagination.pages }}</span></li>
+    {% if pagination.has_next %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('public_berita', page=pagination.next_num) }}">»</a></li>
+    {% else %}<li class="page-item disabled"><span class="page-link">»</span></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}
+

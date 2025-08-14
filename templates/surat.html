@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Surat untuk OSIS (Publik)</h2>
+
+<form method="post" class="card p-3 mb-4 shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Nama Pengirim</label>
+    <input type="text" name="pengirim" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Subjek</label>
+    <input type="text" name="subjek" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Isi Surat</label>
+    <textarea name="isi" class="form-control" rows="4" required></textarea>
+  </div>
+  <button class="btn btn-primary">Kirim</button>
+</form>
+
+<h5>Surat Terbaru</h5>
+<ul class="list-group">
+  {% for s in surat_list %}
+    <li class="list-group-item">
+      <div class="d-flex w-100 justify-content-between">
+        <strong>{{ s.subjek }}</strong>
+        <small>{{ s.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      <div class="text-muted">Dari: {{ s.pengirim }}</div>
+      <div>{{ s.isi }}</div>
+    </li>
+  {% else %}
+    <li class="list-group-item text-muted">Belum ada surat.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+

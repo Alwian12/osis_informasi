@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Dashboard Admin</h2>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Berita</h5>
+        <h3>{{ total_berita }}</h3>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_berita') }}">Kelola</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Kegiatan</h5>
+        <h3>{{ total_kegiatan }}</h3>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_kegiatan') }}">Kelola</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Galeri</h5>
+        <h3>{{ total_galeri }}</h3>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_galeri') }}">Kelola</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Surat</h5>
+        <h3>{{ total_surat }}</h3>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_surat') }}">Lihat</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

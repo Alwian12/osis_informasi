@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Hasil Pencarian: "{{ q }}"</h2>
+
+<h4>Berita</h4>
+<ul class="list-group mb-4">
+  {% for b in berita_hasil %}
+    <li class="list-group-item">
+      <strong>{{ b.judul }}</strong>
+      <div class="text-muted"><small>{{ b.created_at.strftime('%d %b %Y') }}</small></div>
+      <div>{{ b.isi }}</div>
+    </li>
+  {% else %}
+    <li class="list-group-item text-muted">Tidak ada berita cocok.</li>
+  {% endfor %}
+</ul>
+
+<h4>Kegiatan</h4>
+<ul class="list-group">
+  {% for k in kegiatan_hasil %}
+    <li class="list-group-item">
+      <strong>{{ k.judul }}</strong> — <small>{{ k.tanggal or k.created_at.strftime('%d %b %Y') }}</small>
+      <div>{{ k.deskripsi }}</div>
+    </li>
+  {% else %}
+    <li class="list-group-item text-muted">Tidak ada kegiatan cocok.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+

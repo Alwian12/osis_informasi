@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Semangat Pemuda-Pemudi SMK!</h1>
+
+<h3 class="mt-4">Berita Terbaru</h3>
+<div class="list-group mb-4">
+  {% for b in berita %}
+    <a class="list-group-item list-group-item-action">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">{{ b.judul }}</h5>
+        <small>{{ b.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      <p class="mb-1 text-muted">{{ b.isi[:160] }}{% if b.isi|length > 160 %}...{% endif %}</p>
+    </a>
+  {% else %}
+    <div class="text-muted">Belum ada berita.</div>
+  {% endfor %}
+</div>
+
+<h3 class="mt-4">Kegiatan Terbaru</h3>
+<ul class="list-group">
+  {% for k in kegiatan %}
+    <li class="list-group-item">
+      <div class="d-flex w-100 justify-content-between">
+        <strong>{{ k.judul }}</strong>
+        <small>{{ k.tanggal or k.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      <div class="text-muted">{{ k.deskripsi[:160] if k.deskripsi else '' }}</div>
+    </li>
+  {% else %}
+    <div class="text-muted">Belum ada kegiatan.</div>
+  {% endfor %}
+</ul>
+{% endblock %}
+
